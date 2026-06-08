@@ -1,0 +1,420 @@
+/* =====================================================
+🍓 MY BUDGET CORNER
+===================================================== */
+
+:root{
+    --bg:#ffeaf3;
+    --card:rgba(255,255,255,.92);
+
+    --text:#2f2f2f;
+    --muted:#6a6a6a;
+
+    --pink:#ffb3c7;
+    --pink-dark:#ff4f8b;
+
+    --food:#ffb7b7;
+    --tech:#b8d9ff;
+    --cute:#ffb3d9;
+    --fashion:#bff4e6;
+    --other:#fff2a8;
+}
+
+/* =====================================================
+RESET
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    height:100%;
+    font-family:"Nunito",sans-serif;
+    color:var(--text);
+
+    background-color:var(--bg);
+    background-image:
+        radial-gradient(#ffc4d8 1.5px, transparent 1.5px);
+    background-size:22px 22px;
+}
+
+/* =====================================================
+LAYOUT
+===================================================== */
+
+.tracker-container{
+    width:min(1100px,95%);
+    margin:20px auto;
+
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.tracker-header{
+    text-align:center;
+}
+
+.tracker-header h1{
+    font-family:"Comfortaa",sans-serif;
+    margin-bottom:6px;
+}
+
+.tracker-header p{
+    color:var(--muted);
+}
+
+/* =====================================================
+COMMON CARDS
+===================================================== */
+
+.assistant-card,
+.form-card,
+.ledger-card,
+.chart-card{
+    background:var(--card);
+
+    border:2px dashed var(--pink-dark);
+    border-radius:18px;
+
+    padding:16px;
+}
+
+/* =====================================================
+CHARACTER SECTION
+===================================================== */
+
+.assistant-card{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.character-frame{
+    width:130px;
+    height:130px;
+    flex-shrink:0;
+}
+
+.character-frame img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.speech-bubble{
+    flex:1;
+
+    background:#ffe3ec;
+
+    border:2px dashed var(--pink);
+
+    border-radius:14px;
+
+    padding:14px;
+}
+
+#msg{
+    margin-bottom:10px;
+}
+
+#progress{
+    margin-top:8px;
+    font-weight:700;
+}
+
+
+/* =====================================================
+MAIN GRID
+===================================================== */
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+
+    align-items:stretch;
+}
+
+/* BOTH CARDS SAME HEIGHT */
+
+.form-card,
+.ledger-card{
+    height:auto;
+}
+
+/* LEFT SIDE */
+.form-card{
+    display:flex;
+    flex-direction:column;
+}
+
+/* RIGHT SIDE */
+.ledger-card{
+    display:flex;
+    flex-direction:column;
+}
+
+/* ONLY TRANSACTIONS SCROLL */
+.transactions-wrapper{
+    flex:1;
+    min-height:0;
+    overflow-y:auto;
+}
+
+/* =====================================================
+FORM SECTION
+===================================================== */
+
+.form-card{
+    display:flex;
+    flex-direction:column;
+}
+
+.budget-box{
+    margin-bottom:18px;
+}
+
+.input-group{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:12px;
+}
+
+label{
+    margin-bottom:5px;
+    color:var(--muted);
+    font-size:.9rem;
+}
+
+input,
+select{
+    padding:10px;
+
+    border-radius:12px;
+    border:2px dashed var(--pink);
+
+    background:white;
+
+    font-size:.95rem;
+}
+
+input:focus,
+select:focus{
+    outline:none;
+}
+
+::placeholder{
+    color:#ff85ab;
+}
+
+.row-two{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.btn-primary{
+    background:var(--pink);
+
+    color:white;
+    font-weight:700;
+
+    border:2px dashed var(--pink-dark);
+    border-radius:12px;
+
+    padding:12px;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.btn-primary:hover{
+    background:var(--pink-dark);
+}
+
+/* =====================================================
+TRANSACTIONS
+===================================================== */
+/* RIGHT CARD */
+.ledger-card{
+    display:flex;
+    flex-direction:column;
+
+}
+
+/* title stays fixed */
+.ledger-card h3{
+    flex-shrink:0;
+    margin-bottom:10px;
+}
+
+/* ONLY THIS SCROLLS */
+.transactions-wrapper{
+    flex:1;
+    min-height:0;
+
+    overflow-y:auto;
+}
+/* scrollbar */
+
+.transactions-wrapper::-webkit-scrollbar{
+    width:7px;
+}
+
+.transactions-wrapper::-webkit-scrollbar-thumb{
+    background:var(--pink-dark);
+    border-radius:10px;
+}
+
+/* list */
+
+#transaction-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+/* item */
+
+.transaction-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:#fff5f8;
+
+    border-radius:14px;
+    padding:12px;
+
+    border:2px dashed var(--pink);
+}
+
+.item-info h4{
+    margin-bottom:4px;
+}
+
+.item-info span{
+    color:var(--muted);
+    font-size:.8rem;
+}
+
+.item-right{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.item-amount{
+    font-weight:700;
+}
+
+.item-right button{
+    border:none;
+    background:none;
+    cursor:pointer;
+    font-size:1rem;
+}
+
+/* =====================================================
+CATEGORY COLORS
+===================================================== */
+
+.cat-food{
+    border-left:8px solid var(--food);
+}
+
+.cat-tech{
+    border-left:8px solid var(--tech);
+}
+
+.cat-cute{
+    border-left:8px solid var(--cute);
+}
+
+.cat-fashion{
+    border-left:8px solid var(--fashion);
+}
+
+.cat-others{
+    border-left:8px solid var(--other);
+}
+
+/* =====================================================
+CHART SECTION
+===================================================== */
+
+.chart-card{
+    width:100%;
+}
+
+.chart-card h3{
+    margin-bottom:15px;
+}
+
+#expenseChart{
+    width:100%;
+    max-height:350px;
+}
+.form-card,
+.ledger-card{
+    height:650px;
+}
+/* =====================================================
+MOBILE
+===================================================== */
+
+@media(max-width:900px){
+
+    .dashboard-grid{
+        grid-template-columns:1fr;
+    }
+
+    .assistant-card{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .row-two{
+        grid-template-columns:1fr;
+    }
+
+    .ledger-card{
+        min-height:350px;
+    }
+    .bottom-section{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+
+align-items:stretch;
+
+}
+
+.input-section,
+.transactions-section{
+height:650px; /* same height */
+}
+.transactions-section{
+display:flex;
+flex-direction:column;
+}
+#transaction-list{
+flex:1;
+overflow-y:auto;
+}
+.input-section,
+.transactions-section{
+height:100%;
+}
+.bottom-section{
+flex:1;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+}
